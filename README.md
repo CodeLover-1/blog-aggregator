@@ -8,7 +8,7 @@ Prerequisites
 
 Before running Gator, make sure you have installed:
 
-Node.js (v18 or later recommended)
+Node.js (v18 or later)
 PostgreSQL (v16 or later recommended)
 npm
 Git
@@ -32,32 +32,32 @@ Start your PostgreSQL server.
 
 Create a database named gator:
 
-sql
-CREATE DATABASE gator;
-
-
-For example, connect using:
-
 bash
 psql postgres
 
 
-Then create the database:
+Inside PostgreSQL, run:
 
 sql
 CREATE DATABASE gator;
+
+
+Exit PostgreSQL:
+
+sql
+\q
 
 Configuration
 
 Gator uses a configuration file named .gatorconfig.json in your home directory.
 
-Create the file:
+Create the configuration file:
 
 bash
 nano ~/.gatorconfig.json
 
 
-Add your PostgreSQL connection string and current username:
+Add the following configuration:
 
 json
 {
@@ -66,21 +66,18 @@ json
 }
 
 
-Replace the username and password in the connection string with your own PostgreSQL credentials.
+Replace the PostgreSQL username and password with your own database credentials.
 
 Database Migrations
 
-Run the database migrations:
+Run the database migrations to create the required tables:
 
 bash
 npx drizzle-kit migrate
 
-
-This creates the required database tables.
-
 Running Gator
 
-Start the CLI using:
+Gator commands use the following format:
 
 bash
 npm run start <command> [arguments]
@@ -94,13 +91,13 @@ bash
 npm run start register lane
 
 
-Log in:
+Log in to an existing account:
 
 bash
 npm run start login lane
 
 
-List all users:
+List all registered users:
 
 bash
 npm run start users
@@ -111,18 +108,16 @@ Reset the database:
 bash
 npm run start reset
 
-
 Warning: The reset command deletes database records. Use it carefully.
-
 Feed Management
 
-Add and automatically follow an RSS feed:
+Add a new RSS feed and automatically follow it:
 
 bash
 npm run start addfeed "Boot.dev Blog" https://blog.boot.dev/index.xml
 
 
-List available feeds:
+List all available feeds:
 
 bash
 npm run start feeds
@@ -134,7 +129,7 @@ bash
 npm run start follow https://blog.boot.dev/index.xml
 
 
-List feeds you follow:
+List feeds you are following:
 
 bash
 npm run start following
@@ -145,23 +140,26 @@ Unfollow a feed:
 bash
 npm run start unfollow https://blog.boot.dev/index.xml
 
-Aggregation
+RSS Aggregation
 
-Start fetching RSS feeds every minute:
+Start the RSS aggregator to fetch feeds continuously:
 
 bash
 npm run start agg 1m
 
 
-Other supported duration examples:
+The duration argument specifies the interval between requests.
+
+Examples:
 
 bash
 npm run start agg 10s
+npm run start agg 1m
 npm run start agg 5m
 npm run start agg 1h
 
 
-Stop the aggregator using Ctrl+C.
+Stop the aggregator using Ctrl + C.
 
 Browse Posts
 
@@ -176,58 +174,83 @@ Display the latest ten posts:
 bash
 npm run start browse 10
 
+
+Posts are displayed with their title, URL, feed name, publication date, and description.
+
 Example Workflow
 
-Register a user:
+Follow these steps to get started with Gator.
+
+1. Register a user:
 
 bash
 npm run start register lane
 
 
-Add a feed:
+2. Add an RSS feed:
 
 bash
 npm run start addfeed "Boot.dev Blog" https://blog.boot.dev/index.xml
 
 
-Start the aggregator in one terminal:
+3. Start the aggregator:
 
 bash
 npm run start agg 1m
 
 
-In another terminal, browse your posts:
+4. Open another terminal and browse posts:
 
 bash
 npm run start browse
 
-Technologies Used
-TypeScript
-Node.js
-PostgreSQL
-Drizzle ORM
-Drizzle Kit
-Fast XML Parser
-RSS
+
+5. Browse more posts:
+
+bash
+npm run start browse 10
+
 Project Structure
 text
-src/
-├── commands/
-│   ├── feeds.ts
-│   ├── follows.ts
-│   ├── posts.ts
-│   └── users.ts
-├── lib/
-│   └── db/
-│       ├── queries/
-│       ├── migrations/
-│       ├── index.ts
-│       └── schema.ts
-├── aggregator.ts
-├── config.ts
-├── index.ts
-└── rss.ts
+blog-aggregator/
+├── src/
+│   ├── commands/
+│   │   ├── feeds.ts
+│   │   ├── follows.ts
+│   │   ├── posts.ts
+│   │   └── users.ts
+│   ├── lib/
+│   │   └── db/
+│   │       ├── migrations/
+│   │       ├── queries/
+│   │       ├── index.ts
+│   │       └── schema.ts
+│   ├── aggregator.ts
+│   ├── config.ts
+│   ├── index.ts
+│   └── rss.ts
+├── drizzle.config.ts
+├── package.json
+├── package-lock.json
+└── README.md
 
+Technologies Used
+TypeScript – Application development and type safety.
+Node.js – JavaScript runtime.
+PostgreSQL – Relational database.
+Drizzle ORM – Database queries and schema management.
+Drizzle Kit – Database migrations.
+Fast XML Parser – RSS XML parsing.
+Features
+User registration and login.
+PostgreSQL database integration.
+RSS feed creation and management.
+Follow and unfollow RSS feeds.
+Continuous RSS feed aggregation.
+Automatic post storage in PostgreSQL.
+Browse the latest posts from followed feeds.
+Configurable aggregation intervals.
+Database reset functionality.
 License
 
-This project was created as a learning project while working through the Boot.dev backend development curriculum.
+This project was developed as part of the Boot.dev backend development curriculum for learning backend engineering, TypeScript, PostgreSQL, and database integration.
