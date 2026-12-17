@@ -2,14 +2,18 @@
 
 Gator is a command-line RSS feed aggregator built with TypeScript, Node.js, PostgreSQL, and Drizzle ORM. It allows users to register accounts, follow RSS feeds, automatically fetch posts, and browse the latest articles directly from the terminal.
 
-## Prerequisites
+## Motivation
 
-Before running Gator, make sure you have installed:
+I follow a lot of blogs, and checking every site one by one is a pain. Most RSS readers are heavy desktop or web apps, so I wanted something that lived where I already work — the terminal. I built Gator to solve that: one command registers you, one command adds a feed, and one command shows you the latest posts from everything you follow. Along the way it was also a great way to learn TypeScript, PostgreSQL, and Drizzle ORM by building a real, working tool with them.
 
-* **Node.js** (v18 or later)
-* **PostgreSQL** (v16 or later recommended)
-* **npm**
-* **Git**
+## Quick Start
+
+### Prerequisites
+
+- Node.js (v18 or later)
+- PostgreSQL (v16 or later recommended)
+- npm and Git
+
 
 ## Installation
 
@@ -74,7 +78,7 @@ Run the database migrations to create the required tables:
 npx drizzle-kit migrate
 ```
 
-## Running Gator
+## Usage
 
 Gator commands use the following format:
 
@@ -265,3 +269,13 @@ blog-aggregator/
 ## License
 
 This project was developed as part of the Boot.dev backend development curriculum for learning backend engineering, TypeScript, PostgreSQL, and database integration.
+
+
+## Contributing
+
+Contributions, bug reports, and suggestions are welcome.
+Open an issue to discuss the change you want to make.
+Fork the repository and create a branch for your work.
+Make your changes and test them against a local PostgreSQL database.
+Keep commits focused and write clear commit messages.
+Open a pull request describing what changed and why.
